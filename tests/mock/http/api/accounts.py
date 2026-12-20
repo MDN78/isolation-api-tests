@@ -20,18 +20,16 @@ accounts_mock_router = APIRouter(
 )
 
 
-@accounts_mock_router.get("", response_model=GetAccountsResponseTestSchema)
-async def get_accounts(
-        scenario: Scenario = Depends(get_scenario_http),
-):
+@accounts_mock_router.get('', response_model=GetAccountsResponseTestSchema)
+async def get_accounts_view(scenario: Scenario = Depends(get_scenario_http)):
     return await loader.load_http(
         file=f"get_accounts/{scenario}.json",
         model=GetAccountsResponseTestSchema
     )
 
 
-@accounts_mock_router.get("/{account_id}", response_model=GetAccountResponseTestSchema)
-async def get_account(
+@accounts_mock_router.get('/{account_id}', response_model=GetAccountResponseTestSchema)
+async def get_account_view(
         account_id: uuid.UUID,
         scenario: Scenario = Depends(get_scenario_http),
 ):
